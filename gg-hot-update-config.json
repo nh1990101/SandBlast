@@ -1,0 +1,13 @@
+{
+    "local_bundles": {
+        "build-in": {
+            "files": ["src/", "jsb-adapter/", "assets/main/","assets/internal/", "assets/resources/",  "assets/script/" ,"assets/remote/"]
+        }
+    },
+    "remote_bundles": {
+        "build-in": {
+            "files": ["src/", "jsb-adapter/", "assets/main/","assets/internal/", "assets/resources/","assets/script/" ,"assets/remote/"]
+        }
+       
+    }
+}
