@@ -1,0 +1,106 @@
+{
+  "ver": "1.0.2",
+  "importer": "particle",
+  "imported": true,
+  "uuid": "271e293f-e36b-4fd9-a1f6-0974b12f7b57",
+  "files": [
+    ".json",
+    ".plist"
+  ],
+  "subMetas": {},
+  "userData": {
+    "totalParticles": 100,
+    "life": 3,
+    "lifeVar": 0,
+    "emissionRate": 33.333333333333336,
+    "duration": -1,
+    "srcBlendFactor": 770,
+    "dstBlendFactor": 771,
+    "startColor": {
+      "_data": {
+        "0": 255,
+        "1": 51,
+        "2": 51,
+        "3": 255
+      },
+      "r": 255,
+      "g": 51,
+      "b": 51,
+      "a": 255
+    },
+    "startColorVar": {
+      "_data": {
+        "0": 255,
+        "1": 255,
+        "2": 255,
+        "3": 255
+      },
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "endColor": {
+      "_data": {
+        "0": 255,
+        "1": 140,
+        "2": 191,
+        "3": 255
+      },
+      "r": 255,
+      "g": 140.25,
+      "b": 191.25,
+      "a": 255
+    },
+    "endColorVar": {
+      "_data": {
+        "0": 110,
+        "1": 110,
+        "2": 128,
+        "3": 191
+      },
+      "r": 109.64999999999999,
+      "g": 109.64999999999999,
+      "b": 127.5,
+      "a": 191.25
+    },
+    "startSize": 46,
+    "startSizeVar": 27,
+    "endSize": 42,
+    "endSizeVar": 0,
+    "positionType": 0,
+    "sourcePos": {
+      "x": 0,
+      "y": 0
+    },
+    "posVar": {
+      "x": 800,
+      "y": 800
+    },
+    "angle": -90,
+    "angleVar": 44,
+    "startSpin": -12,
+    "startSpinVar": 158,
+    "endSpin": 0,
+    "endSpinVar": 0,
+    "emitterMode": 0,
+    "gravity": {
+      "x": 0,
+      "y": -50
+    },
+    "speed": 186,
+    "speedVar": 39,
+    "radialAccel": 0,
+    "radialAccelVar": 15,
+    "tangentialAccel": 0,
+    "tangentialAccelVar": 51,
+    "rotationIsDir": false,
+    "startRadius": 0,
+    "startRadiusVar": 0,
+    "endRadius": 0,
+    "endRadiusVar": 0,
+    "rotatePerS": 0,
+    "rotatePerSVar": 0,
+    "spriteFrameUuid": "948bd614-29fa-49ef-9ce3-f8fd771794b1@f9941"
+  }
+}

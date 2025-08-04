@@ -1,0 +1,68 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: sprite-vs:vert
+      frag: sprite-fs:frag
+      properties:
+        distance: { value: 0.05 }
+        rate: { value: 0.75 }
+        speed: { value: 0.8, range: [0, 5] }
+        lightColor: { value: [1.0, 1.0, 1.0, 1.0], editor: { type: color } }
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+}%
+
+// 顶点着色器
+CCProgram sprite-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+  out vec4 color;
+  out vec2 uv0;
+  vec4 vert() {
+    vec4 pos = cc_matViewProj * vec4(a_position, 1);
+    uv0 = a_texCoord;
+    color = a_color;
+    return pos;
+  }
+}%
+
+// 片段着色器
+CCProgram sprite-fs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  in vec2 uv0;
+  uniform Constant {
+    float distance;
+    float rate;
+    float speed;
+  };
+  uniform ColorParam {
+    vec4 lightColor;
+  };
+  #pragma builtin(local)
+  uniform sampler2D cc_spriteTexture;
+
+  vec4 frag() {
+    vec4 o = texture(cc_spriteTexture, uv0);
+    float xx = cc_time.x * speed;
+    float m = mod(xx, 3.0) ;
+
+    float dis = abs(uv0.y - 0.5);
+    float target_x = m + (uv0.y < 0.5 ? dis : -dis);
+
+    if ((uv0.x - distance) < target_x && (uv0.x + distance) > target_x && o.a == 1.0) {
+      o = mix(o, lightColor, rate);
+    }
+    return o;
+  }
+}%

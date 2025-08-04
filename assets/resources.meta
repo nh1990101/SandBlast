@@ -1,0 +1,14 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "e9262aac-e432-478c-a0f1-8a881be2cc54",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleConfigID": "b4K5mzrnVLypDH7iA508We",
+    "bundleName": "resources",
+    "priority": 8
+  }
+}
