@@ -1,0 +1,9 @@
+{
+  /* Base configuration. Do not edit this field. */
+  "types": ["miniprogram-api-typings"],
+  "extends": "./temp/tsconfig.cocos.json",
+  /* Add your custom configuration here. */
+  "compilerOptions": {
+    "strict": false
+  }
+}
