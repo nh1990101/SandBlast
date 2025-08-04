@@ -1,9 +1,12 @@
 import { _decorator, assetManager, Component, instantiate, Label, Node, Prefab, ProgressBar, Script, sys, Vec3 } from 'cc';
 import { DEBUG, JSB } from 'cc/env';
+import { GGHotUpdateInstance, GGHotUpdateInstanceObserver } from '../../extensions/gg-hot-update/assets/scripts/hotupdate/GGHotUpdateInstance';
 import { ggHotUpdateManager } from '../../extensions/gg-hot-update/assets/scripts/hotupdate/GGHotUpdateManager';
 import { GGHotUpdateInstanceEnum, GGHotUpdateInstanceState } from '../../extensions/gg-hot-update/assets/scripts/hotupdate/GGHotUpdateType';
-import { GGHotUpdateInstance, GGHotUpdateInstanceObserver } from '../../extensions/gg-hot-update/assets/scripts/hotupdate/GGHotUpdateInstance';
-import { LoadingWin } from '../script/LoadingWin';
+// import { ggHotUpdateManager } from '../../extensions/gg-hot-update/assets/scripts/hotupdate/GGHotUpdateManager';
+// import { GGHotUpdateInstanceEnum, GGHotUpdateInstanceState } from '../../extensions/gg-hot-update/assets/scripts/hotupdate/GGHotUpdateType';
+// import { GGHotUpdateInstance, GGHotUpdateInstanceObserver } from '../../extensions/gg-hot-update/assets/scripts/hotupdate/GGHotUpdateInstance';
+
 const { ccclass, property } = _decorator;
 
 @ccclass('HotUpdate')
@@ -22,9 +25,10 @@ export class HotUpdate extends Component implements GGHotUpdateInstanceObserver 
     downloadSizeLabel: Label;
     start() {
         if (JSB) {
+            console.log("check update..")
 
             let packageUrl = "";
-            let debugUrl=DEBUG?"/debug":""
+            let debugUrl=DEBUG?"debug/":"online/"
             switch (sys.os) {
                 case sys.OS.IOS:
 

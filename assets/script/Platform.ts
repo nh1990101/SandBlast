@@ -6,6 +6,7 @@ import { HttpClient } from './HttpClient';
 import { LocalStorage } from './LocalStorage';
 import { ATRewardedVideoSDK } from '../TopOnSDK/AnyThinkAds/ATRewardedVideo';
 import { TopOnAPI } from './TopOnAPI';
+import { IOS, JSB } from 'cc/env';
 
 const { ccclass, property } = _decorator;
 export enum Plat {
@@ -42,7 +43,7 @@ export class Platform {
                     console.log("订阅完成")
                 },
             });
-        } else if (GlobalData.isAPP) {
+        } else if (JSB&&IOS) {
             Platform.platform = Plat.IOS_TOP_ON;
         } else {
             Platform.platform = Plat.LOCAL;
@@ -292,6 +293,8 @@ export class Platform {
         }
         if (Platform.isWX()) {
             wx.vibrateShort({ type: "heavy" })
+        }else if(Platform.isIOSTopOn()){
+            native.reflection?.callStaticMethod("IDFAPlugin", "VibrateShort");
         }
     }
     public static getRank(rightBtn: UITransform) {
@@ -474,7 +477,7 @@ export class Platform {
 
         }
     }
-    public static commitInfo() {
+    public static  commitInfo() {
         if (Platform.platform != Plat.LOCAL) {
 
             HttpClient.get(`${Platform.uniUrl}/BallRankUpdateInfo`, {
@@ -486,7 +489,8 @@ export class Platform {
                 }
             }).then(() => {
                 console.log("提交结果成功")
-                Platform.getRank(null);
+                UIMananger.instance.closeWin("RankWin")
+                UIMananger.instance.showWin("RankWin")
             })
 
         }

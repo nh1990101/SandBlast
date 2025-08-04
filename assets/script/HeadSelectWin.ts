@@ -33,6 +33,7 @@ export class HeadSelectWin extends BaseWin {
         var pos = headNode.getWorldPosition()
         this.selecter.setWorldPosition(pos);
         GlobalData.headId = Number(headNode.name.replace("head", ""))
+        console.log("head"+GlobalData.headId)
     }
 
 }

@@ -66,7 +66,7 @@ export class TopOnAPI {
     }
 
     public showBannerAd(isShow: boolean): void {
-
+        this.isBannerShow = isShow
         ATBannerSDK.entryAdScenario(this.Constant.BannerPlacementId, this.Constant.YourScenarioId);
         if (ATBannerSDK.hasAdReady(this.Constant.BannerPlacementId)) {
             if (isShow) {
@@ -75,10 +75,10 @@ export class TopOnAPI {
             } else {
                 ATBannerSDK.removeAd(this.Constant.BannerPlacementId);
             }
-            this.isBannerShow = false;
+            // this.isBannerShow = false;
             console.log("Remove Banner Ad");
         } else {
-            this.isBannerShow = true;
+            // this.isBannerShow = true;
             console.log("Show Banner Ad");
             // ATBannerSDK.removeAd(this.Constant.BannerPlacementId);
             if (isShow) {
@@ -89,6 +89,8 @@ export class TopOnAPI {
                 ATBannerSDK.loadAd(this.Constant.BannerPlacementId, setting);
 
                 console.log("Ad is loading...");
+            }else {
+                ATBannerSDK.removeAd(this.Constant.BannerPlacementId);
             }
         }
     }
@@ -252,9 +254,9 @@ export class TopOnAPI {
             console.log("onNativeAdLoaded", placementId)
             if (this.isNativeShow) {
                 setTimeout(() => {
-                  this.showNatvieBegin();  
+                    this.showNatvieBegin();
                 }, 2000);
-                
+
             }
         },
 

@@ -39,10 +39,10 @@ export class LoadingWin extends Component {
             }
 
         }
-        if(!JSB){
-            console.log("非原生环境")
+       
+          
             this.gameLoading();
-        }
+        
        
     }
     public gameLoading(){

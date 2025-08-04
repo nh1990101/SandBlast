@@ -61,18 +61,27 @@ export class RankCell extends Component {
         }
         if (!myData) {
 
-            this.lb_rank.string = "未上榜"
+            this.lb_rank.string = GlobalData.getLangByIdx(33)
             if (GlobalData.gameData) {
 
                 this.lb_name.string = GlobalData.gameData.nickname;
                 this.lb_score.string = Tools.formatNumberWithCommas(GlobalData.gameData.maxScore);
-                AssetMgr.getRemoteResByUrl(GlobalData.gameData.avatar, ImageAsset, '.png').then(data => {
+                if (GlobalData.gameData.avatar) {
+                    AssetMgr.getRemoteResByUrl(GlobalData.gameData.avatar, ImageAsset, '.png').then(data => {
 
-                    this.headIcon.spriteFrame = SpriteFrame.createWithImage(data);
-                })
+                        this.headIcon.spriteFrame = SpriteFrame.createWithImage(data);
+                    })
+                } else {
+                    var headId=GlobalData.gameData.headId;
+                    if(!headId){
+                        headId=GlobalData.headId??0;
+                    }
+                     Tools.setSprite(this.headIcon, `head${GlobalData.gameData.headId}`, `ui/head`)
+                }
+
             } else {
 
-                this.lb_name.string = "自己"
+                this.lb_name.string = GlobalData.getLangByIdx(34)
                 this.lb_score.string = Tools.formatNumberWithCommas(GlobalData.maxScore);
             }
         }

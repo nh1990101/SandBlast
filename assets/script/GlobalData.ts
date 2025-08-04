@@ -117,7 +117,7 @@ export class GlobalData {
     public static userInfo: UserInfo
     public static gameData: UserGameData
     public static useGuide: boolean;
-    public static headId: number;
+    public static headId: number = 0
     public static nickName: string;
     /**已签到天数 */
     public static signDay: number = 0;
@@ -225,11 +225,11 @@ export class GlobalData {
         return this.langConfig[this.lang][idx]
     }
     public static updateData(gameData: UserGameData) {
-        console.log("数据库返回值："+JSON.stringify(gameData))
-        if(gameData.money){
-             GlobalData.money = gameData.money;
+        console.log("数据库返回值：" + JSON.stringify(gameData))
+        if (gameData.money) {
+            GlobalData.money = gameData.money;
         }
-       
+
         GlobalData.maxScore = gameData.maxScore;
         GlobalData.headId = gameData.headId;
         GlobalData.nickName = gameData.nickname;

@@ -38,9 +38,12 @@ export class SetInfoWin extends BaseWin {
             UIMananger.instance.showFlyNotice(GlobalData.getLangByIdx(29))
         } else {
             GlobalData.nickName = nickName
+            GlobalData.gameData.nickname=nickName;
+            GlobalData.gameData.headId=GlobalData.headId>=0?GlobalData.headId:0;
             Platform.commitInfo();
-            UIMananger.instance.showFlyNotice("保存成功")
+            UIMananger.instance.showFlyNotice(GlobalData.getLangByIdx(37))
             this.closeWin();
+            
         }
     }
     onClickClose() {

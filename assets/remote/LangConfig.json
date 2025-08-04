@@ -36,7 +36,8 @@
         "未上榜",
         "自己",
         "删除数据",
-        "确认要删除账号吗？"
+        "确认要删除账号吗？",
+        "保存成功"
     ],
     "en": [
         "Rank",
@@ -75,6 +76,7 @@
         "--",
         "Self",
         "Delete acount",
-        "Are you sure you want to delete your account?"
+        "Are you sure you want to delete your account?",
+        "Saved successfully"
     ]
 }
